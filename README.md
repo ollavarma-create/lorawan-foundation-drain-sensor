@@ -1,3 +1,5 @@
+[![CI](https://github.com/ollavarma-create/lorawan-foundation-drain-sensor/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ollavarma-create/lorawan-foundation-drain-sensor/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 > **Development prototype:** not validated for deployment. Known electrode logic and battery sensing issues require correction before field use.
 
 # LoRaWAN Drain Sensor
@@ -252,7 +254,7 @@ SOFTWARE.
 
 ---
 
-*Firmware: v1.0.0 · Chirpstack v4 · ArduinoOTA · PlatformIO · espressif32 · RadioLib ^6.6.0*
+*Firmware: v1.0.0 · Chirpstack v4 · ArduinoOTA · PlatformIO · espressif32 · RadioLib 7.8.1*
 
 ## Development and CI
 
