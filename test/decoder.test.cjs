@@ -1,0 +1,12 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
+const path = require("node:path");
+const ctx = vm.createContext({});
+vm.runInContext(fs.readFileSync(path.join(__dirname,"../Chirpstack/chirpstack_decoder.js"),"utf8"),ctx);
+const decode = bytes => JSON.parse(JSON.stringify(ctx.decodeUplink({bytes,fPort:1})));
+assert.deepEqual(decode([0,0]).data,{water:false,batt_pct:0,batt_v:3.6});
+assert.deepEqual(decode([1,100]).data,{water:true,batt_pct:100,batt_v:4.5});
+assert.equal(decode([1,50]).data.batt_v,4.05);
+assert.ok(decode([1]).errors.length);
+console.log("Payload regression tests passed");

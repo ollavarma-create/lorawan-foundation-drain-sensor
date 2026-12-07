@@ -8,19 +8,33 @@
 
 // -----------------------------------------------
 // WiFi – tarvitaan vain OTA-päivityksiä varten
+// Optional local credentials; never commit secrets.
+#if __has_include("secrets.local.h")
+#include "secrets.local.h"
+#endif
+#ifndef DEFAULT_WIFI_SSID
 #define DEFAULT_WIFI_SSID ""
+#endif
+#ifndef DEFAULT_WIFI_PASS
 #define DEFAULT_WIFI_PASS ""
+#endif
 
 // OTA
 #define OTA_HOSTNAME_PREFIX "drain-"
+#ifndef OTA_PASSWORD
 #define OTA_PASSWORD ""
+#endif
 #define OTA_TIMEOUT_SEC     300
 
 // -----------------------------------------------
 // LoRaWAN avaimet – vaihda Chirpstackin arvot
 // devEUI generoidaan automaattisesti MAC-osoitteesta
+#ifndef DEFAULT_JOIN_EUI
 #define DEFAULT_JOIN_EUI 0x0000000000000000ULL
+#endif
+#ifndef DEFAULT_APP_KEY
 #define DEFAULT_APP_KEY { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }
+#endif
 
 // -----------------------------------------------
 // Akkumittaus – 3×AA, voltage divider 100k+100k
