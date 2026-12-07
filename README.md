@@ -151,7 +151,7 @@ intended to be exposed to moisture — the electronics must not be.
 
 ### 3. First Boot
 
-1. Edit `src/settings.h`: set `DEFAULT_WIFI_SSID`, `DEFAULT_WIFI_PASS`, `DEFAULT_JOIN_EUI`, `DEFAULT_APP_KEY`
+1. Copy `src/secrets.example.h` to `src/secrets.local.h` and set `DEFAULT_WIFI_SSID`, `DEFAULT_WIFI_PASS`, `DEFAULT_JOIN_EUI`, `DEFAULT_APP_KEY`
 2. Build and flash via USB (port `/dev/ttyUSB0`):
    ```
    pio run --target upload
@@ -253,3 +253,9 @@ SOFTWARE.
 ---
 
 *Firmware: v1.0.0 · Chirpstack v4 · ArduinoOTA · PlatformIO · espressif32 · RadioLib ^6.6.0*
+
+## Development and CI
+
+Copy `src/secrets.example.h` to `src/secrets.local.h` and edit the local file before flashing. This file is ignored by Git. CI builds with placeholder defaults; never flash those defaults to a deployed node. For Wi-Fi OTA, set a strong OTA password.
+
+Run `pio run` for the firmware and `node test/decoder.test.cjs` for payload regression tests. GitHub Actions runs both on pull requests and pushes to main. Tests preserve the existing payload contract; hardware validation remains separate.
